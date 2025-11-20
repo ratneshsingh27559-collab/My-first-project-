@@ -1,0 +1,31 @@
+Simple Keep Note Project in Python
+
+This script allows users to create, view, and delete notes stored in a local file.
+
+import os
+
+NOTES_FILE = "notes.txt"
+
+def show_menu(): print("\n==== KEEP NOTE PROJECT ====") print("1. Add a Note") print("2. View Notes") print("3. Delete All Notes") print("4. Exit")
+
+def add_note(): note = input("Enter your note: ") with open(NOTES_FILE, "a") as f: f.write(note + "\n") print("Note added successfully!")
+
+def view_notes(): if not os.path.exists(NOTES_FILE): print("No notes found.") return print("\n==== Your Notes ====") with open(NOTES_FILE, "r") as f: notes = f.readlines() for idx, note in enumerate(notes, 1): print(f"{idx}. {note.strip()}")
+
+def delete_notes(): if os.path.exists(NOTES_FILE): os.remove(NOTES_FILE) print("All notes deleted!") else: print("No notes to delete.")
+
+def main(): while True: show_menu() choice = input("Enter your choice: ")
+
+if choice == "1":
+        add_note()
+    elif choice == "2":
+        view_notes()
+    elif choice == "3":
+        delete_notes()
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please try again.")
+
+if name == "main": main()# My-first-project-
